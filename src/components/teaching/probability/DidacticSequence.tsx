@@ -51,7 +51,21 @@ export function DidacticSequence() {
           }
           maxWidthParagraph="max-w-[520px] max-lg:max-w-[700px]"
           innerComponents={[
-            <Button key="button-1" type="link" href="/ensino/probabilidade/sequencia-didatica" style="primary" size="medium">Ver a sequência completa</Button>,
+            <div key="buttons" className="flex flex-wrap gap-xxxs">
+              <Button type="link" href="/ensino/probabilidade/sequencia-didatica" style="primary" size="medium">Ver a sequência completa</Button>
+              <a
+                href="/docs/manual-de-utilizacao-do-professor.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex justify-center items-center gap-micro whitespace-nowrap rounded-md cursor-pointer w-fit h-fit
+                  transition-[background-color,opacity, border] duration-300 ease-in-out
+                  ds-body-bold pt-xxxs pb-xxxs pl-xxs pr-xxs
+                  bg-neutral-transparent text-brand-otimath-pure border-thin border-solid border-brand-otimath-pure
+                  hover:text-brand-otimath-medium hover:border-brand-otimath-medium active:text-brand-otimath-dark active:border-brand-otimath-dark"
+              >
+                Manual de utilização do professor
+              </a>
+            </div>,
           ]}
         />
       </GridItem>
