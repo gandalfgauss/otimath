@@ -46,7 +46,7 @@ export function DidacticSequence() {
               <br/>
               <br/>
               A trilha conduz o estudante por quatro etapas progressivas, do <strong>fenômeno</strong> ao <strong>símbolo</strong>,
-              respeitando o tempo de descoberta e a construção autônoma do conhecimento.
+              respeitando o tempo de descoberta e a construção gradativa do conhecimento.
             </span>
           }
           maxWidthParagraph="max-w-[520px] max-lg:max-w-[700px]"
