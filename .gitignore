@@ -60,3 +60,6 @@ senhas*.txt
 *.db
 *.db-journal
 prisma/dev.db*
+
+# Credenciais dos alunos reais usadas pelo seed (texto plano).
+prisma/students.local.json

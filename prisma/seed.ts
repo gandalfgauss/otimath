@@ -1,5 +1,6 @@
 /**
- * Seed do banco — popula os 30 alunos REAIS (cartões impressos do PDF)
+ * Seed do banco — popula os 30 alunos REAIS (lidos do arquivo local
+ * `prisma/students.local.json`, fora do repositório)
  * + 10 alunos de TESTE (alunoTEST01..alunoTEST10) com senhas aleatórias.
  *
  * Idempotente: usa upsert por username. Re-rodar não duplica nem
@@ -13,43 +14,28 @@
  */
 import { PrismaClient } from '@prisma/client';
 import { randomInt } from 'crypto';
+import { existsSync, readFileSync } from 'fs';
+import path from 'path';
 import { hashPassword } from '../src/lib/passwords';
 
 const prisma = new PrismaClient();
 
-// ─── 30 alunos REAIS (extraídos do PDF cartoes_codigos) ──────────
-const REAL_STUDENTS: Array<{ username: string; password: string }> = [
-  { username: 'alunoW915', password: '349718' },
-  { username: 'alunoC485', password: '843216' },
-  { username: 'alunoB123', password: '483267' },
-  { username: 'alunoCE61', password: '498273' },
-  { username: 'alunoDH29', password: '391257' },
-  { username: 'alunoT61',  password: '643897' },
-  { username: 'alunoC53',  password: '237846' },
-  { username: 'alunoG312', password: '687293' },
-  { username: 'alunoS213', password: '839457' },
-  { username: 'alunoP571', password: '546893' },
-  { username: 'alunoK86',  password: '267859' },
-  { username: 'alunoAJ53', password: '318652' },
-  { username: 'alunoSK86', password: '354269' },
-  { username: 'alunoBU21', password: '425869' },
-  { username: 'alunoU657', password: '876421' },
-  { username: 'alunoGM69', password: '586427' },
-  { username: 'alunoE21',  password: '758243' },
-  { username: 'alunoZ398', password: '421876' },
-  { username: 'alunoH829', password: '924867' },
-  { username: 'alunoN29',  password: '743591' },
-  { username: 'alunoV743', password: '593287' },
-  { username: 'alunoRL78', password: '875629' },
-  { username: 'alunoB45',  password: '719345' },
-  { username: 'alunoZV45', password: '961738' },
-  { username: 'alunoD69',  password: '472816' },
-  { username: 'alunoM78',  password: '157834' },
-  { username: 'alunoXN37', password: '915872' },
-  { username: 'alunoL12',  password: '836592' },
-  { username: 'alunoW37',  password: '486725' },
-  { username: 'alunoTP12', password: '298157' },
-];
+// ─── 30 alunos REAIS ─────────────────────────────────────────────
+// As credenciais dos alunos reais NÃO ficam no repositório. O seed lê
+// o arquivo local `prisma/students.local.json` (ignorado pelo git), no
+// formato [{ "username": "...", "password": "..." }]. Sem o arquivo,
+// apenas os alunos de teste são criados.
+const REAL_STUDENTS_FILE = path.join(process.cwd(), 'prisma', 'students.local.json');
+
+function loadRealStudents(): Array<{ username: string; password: string }> {
+  if (!existsSync(REAL_STUDENTS_FILE)) {
+    console.log(`[seed] ${REAL_STUDENTS_FILE} não encontrado — alunos REAIS não serão criados.`);
+    return [];
+  }
+  return JSON.parse(readFileSync(REAL_STUDENTS_FILE, 'utf8')) as Array<{ username: string; password: string }>;
+}
+
+const REAL_STUDENTS = loadRealStudents();
 
 // Gera 6 dígitos aleatórios (mesmo formato dos cartões reais).
 function randomPassword6(): string {
